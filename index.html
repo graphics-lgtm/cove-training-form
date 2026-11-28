@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#123c3c" />
+  <title>Cove Management Limited | Staff Training Record</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar no-print">
+      <a class="brand" href="#top" aria-label="Cove Management Limited home">
+        <img src="cml-logo.png" alt="Cove Management Limited — Hotels, Resorts, Vacations" />
+      </a>
+      <div class="topbar-actions">
+        <span class="save-status" id="saveStatus"><span class="status-dot"></span>Draft saved</span>
+        <button class="button button-ghost" type="button" id="printButton">Print form</button>
+      </div>
+    </header>
+
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">People &amp; culture / learning record</p>
+        <h1>Staff training<br /><em>record</em></h1>
+        <p class="hero-intro">Capture the essentials of every learning session, from induction to ongoing professional development.</p>
+      </div>
+      <div class="hero-card">
+        <span class="hero-card-label">Form reference</span>
+        <strong>CML-TR-001</strong>
+        <span>Version 1.0 · 2026</span>
+      </div>
+    </section>
+
+    <div class="content-wrap">
+      <aside class="progress-panel no-print" aria-label="Form progress">
+        <p class="eyebrow">Training journey</p>
+        <div class="progress-track"><span id="progressBar"></span></div>
+        <strong><span id="progressValue">0</span>% complete</strong>
+        <nav class="section-nav">
+          <a href="#session" class="active"><span>01</span> Session details</a>
+          <a href="#participants"><span>02</span> Participants</a>
+          <a href="#learning"><span>03</span> Learning record</a>
+          <a href="#review"><span>04</span> Review &amp; sign-off</a>
+        </nav>
+        <div class="tip-card"><span class="tip-icon">✦</span><p><strong>Good practice</strong><br />Complete this record on the day of training while details are fresh.</p></div>
+      </aside>
+
+      <form id="trainingForm" novalidate>
+        <section class="form-section" id="session">
+          <div class="section-heading"><span class="section-number">01</span><div><p class="eyebrow">The basics</p><h2>Session details</h2></div></div>
+          <div class="field-grid two-col">
+            <label class="field full-span">Training title <span class="required">*</span><input name="trainingTitle" type="text" placeholder="e.g. Workplace health &amp; safety induction" required /></label>
+            <label class="field">Training date <span class="required">*</span><input name="trainingDate" type="date" required /></label>
+            <label class="field">Duration <span class="required">*</span><div class="input-with-suffix"><input name="duration" type="number" min="1" placeholder="e.g. 2" required /><span>hours</span></div></label>
+            <label class="field">Training type <span class="required">*</span><select name="trainingType" required><option value="">Choose a type</option><option>Induction</option><option>Refresher</option><option>Compliance</option><option>Skills development</option><option>Performance support</option><option>Emergency response</option></select></label>
+            <label class="field">Delivery method <span class="required">*</span><select name="deliveryMethod" required><option value="">Choose a method</option><option>In person</option><option>Online</option><option>Blended</option><option>On-the-job coaching</option></select></label>
+            <label class="field full-span">Location / platform<input name="location" type="text" placeholder="e.g. Cove office, meeting room 2 or Microsoft Teams" /></label>
+          </div>
+        </section>
+
+        <section class="form-section" id="participants">
+          <div class="section-heading"><span class="section-number">02</span><div><p class="eyebrow">People in the room</p><h2>Participants</h2></div></div>
+          <div class="field-grid two-col">
+            <label class="field">Trainer / facilitator <span class="required">*</span><input name="trainer" type="text" placeholder="Full name" required /></label>
+            <label class="field">Department / team<input name="department" type="text" placeholder="e.g. Property services" /></label>
+          </div>
+          <div class="attendee-header"><p>Staff member(s) trained <span class="required">*</span></p><button class="text-button no-print" type="button" id="addAttendee">+ Add another person</button></div>
+          <div id="attendees" class="attendee-list">
+            <div class="attendee-row"><span class="row-number">01</span><input name="attendee[]" type="text" placeholder="Staff member full name" required /><input name="role[]" type="text" placeholder="Role / position" /><label class="attendance-check"><input name="attended[]" type="checkbox" checked /><span>Attended</span></label><button type="button" class="remove-row no-print" aria-label="Remove staff member">×</button></div>
+          </div>
+        </section>
+
+        <section class="form-section" id="learning">
+          <div class="section-heading"><span class="section-number">03</span><div><p class="eyebrow">What was covered</p><h2>Learning record</h2></div></div>
+          <label class="field">Learning objectives <span class="required">*</span><span class="hint">What should staff know or be able to do after this session?</span><textarea name="objectives" rows="4" placeholder="List the key objectives or outcomes..." required></textarea></label>
+          <label class="field">Topics covered <span class="required">*</span><textarea name="topics" rows="4" placeholder="Summarise the topics, procedures or policies covered..." required></textarea></label>
+          <div class="field-grid two-col compact-gap">
+            <label class="field">Assessment method<select name="assessment"><option value="">Choose an option</option><option>Observation</option><option>Knowledge check</option><option>Practical demonstration</option><option>Discussion</option><option>Not assessed</option></select></label>
+            <label class="field">Outcome<select name="outcome"><option value="">Choose an outcome</option><option>Competent</option><option>Competent with follow-up</option><option>Further training required</option><option>Not yet assessed</option></select></label>
+          </div>
+          <label class="field">Notes, questions or concerns<textarea name="notes" rows="3" placeholder="Record any questions raised, resources provided or points to revisit..."></textarea></label>
+        </section>
+
+        <section class="form-section" id="review">
+          <div class="section-heading"><span class="section-number">04</span><div><p class="eyebrow">Close the loop</p><h2>Review &amp; sign-off</h2></div></div>
+          <div class="follow-up-box"><div><span class="follow-icon">↗</span><div><h3>Follow-up action</h3><p>Is any further support, coaching or refresher training required?</p></div></div><label class="toggle"><input name="followUp" type="checkbox" id="followUp" /><span></span></label></div>
+          <div id="followUpDetails" class="follow-up-details is-hidden"><div class="field-grid two-col"><label class="field">Action owner<input name="actionOwner" type="text" placeholder="Who will follow up?" /></label><label class="field">Due date<input name="dueDate" type="date" /></label></div><label class="field">Action required<textarea name="actionRequired" rows="3" placeholder="Describe the follow-up action..."></textarea></label></div>
+          <div class="sign-off-grid">
+            <label class="field">Trainer sign-off <span class="required">*</span><input name="trainerSignature" type="text" placeholder="Type full name to sign" required /><span class="signature-note">By typing your name, you confirm this record is accurate.</span></label>
+            <label class="field">Review date <span class="required">*</span><input name="reviewDate" type="date" required /></label>
+          </div>
+          <div class="completion-callout"><span class="completion-icon">✓</span><div><strong>Ready to complete?</strong><p>Check that every required field is filled in, then save this record for the staff training file.</p></div></div>
+          <div class="form-actions no-print"><button class="button button-primary" type="submit">Save training record <span>→</span></button><button class="button button-email" type="button" id="emailButton">Save &amp; email copy <span>✉</span></button><button class="button button-ghost" type="button" id="clearButton">Clear form</button></div>
+          <p class="email-recipient no-print">Email copy to <strong>graphics@cml.com.fj</strong></p>
+          <p class="form-message" id="formMessage" role="status"></p>
+        </section>
+      </form>
+    </div>
+    <footer class="footer"><span>© 2026 Cove Management Limited</span><span>Confidential staff record · Store securely</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
